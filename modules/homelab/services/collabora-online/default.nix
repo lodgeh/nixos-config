@@ -1,4 +1,4 @@
-{ config, lib, ... }:
+{ config, inputs, lib, ... }:
 let
   cfg = config.homelab.services.collabora-online;
 in
@@ -17,6 +17,7 @@ in
   config = lib.mkIf cfg.enable {
     services.collabora-online = {
       enable = true;
+      package = inputs.nixpkgs-unstable.legacyPackages.x86_64-linux.collabora-online;
       port = 9980;
       settings = {
         ssl = {
