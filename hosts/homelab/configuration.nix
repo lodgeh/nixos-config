@@ -27,6 +27,9 @@ in
       environmentFilePath = config.age.secrets."opencloud/admin".path;
       url = homelabDomain;
     };
+
+    ollama = {
+    enable = true;};
   };
 
   homelab.backups.restic = {
